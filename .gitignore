@@ -33,7 +33,5 @@ build/
 
 ### Log and temp files ###
 *.log
-*.exe
-*.docx
 logs/
 temp/
