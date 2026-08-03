@@ -2,4 +2,4 @@
 hamster:
   scanner:
     mock-enabled: true
-    mock-delay-ms: 300
+    mock-delay-ms: 3000

@@ -11,6 +11,8 @@ import com.kiosk.hamster.service.HamsterScannerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -22,12 +24,14 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Random;
 import java.util.UUID;
 
 /**
@@ -43,8 +47,11 @@ public class MockHamsterScannerServiceImpl implements HamsterScannerService {
     private static final String MOCK_FIR_PREFIX = "4E495447454E00000100000000000104";
     private static final int DEFAULT_WIDTH = 260;
     private static final int DEFAULT_HEIGHT = 300;
+    private static final String IMAGE_RESOURCE_PATH = "classpath:images/*";
+    private static final Random RANDOM = new Random();
 
     private final HamsterProperties properties;
+    private final PathMatchingResourcePatternResolver resourceResolver = new PathMatchingResourcePatternResolver();
 
     public MockHamsterScannerServiceImpl(HamsterProperties properties) {
         this.properties = properties;
@@ -181,9 +188,44 @@ public class MockHamsterScannerServiceImpl implements HamsterScannerService {
     }
 
     /**
-     * Generates a realistic synthetic fingerprint graphic with concentric oval loops and ridges.
+     * Loads a random fingerprint image from the classpath {@code /images} folder.
+     * Falls back to a synthetic graphic if no images are available.
      */
     private BufferedImage generateMockFingerprintImage(int width, int height) {
+        try {
+            Resource[] resources = resourceResolver.getResources(IMAGE_RESOURCE_PATH);
+            if (resources.length > 0) {
+                Resource resource = resources[RANDOM.nextInt(resources.length)];
+                try (InputStream is = resource.getInputStream()) {
+                    BufferedImage source = ImageIO.read(is);
+                    if (source != null) {
+                        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
+                        Graphics2D g2d = image.createGraphics();
+                        try {
+                            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                            g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+                            g2d.drawImage(source, 0, 0, width, height, null);
+                        } finally {
+                            g2d.dispose();
+                        }
+                        log.info("[MOCK] Loaded random fingerprint image from resources: {}", resource.getFilename());
+                        return image;
+                    }
+                }
+            }
+            log.warn("[MOCK] No fingerprint images found at {}, falling back to synthetic image", IMAGE_RESOURCE_PATH);
+        } catch (IOException e) {
+            log.warn("[MOCK] Failed to load fingerprint image from resources, falling back to synthetic image: {}",
+                    e.getMessage());
+        }
+
+        return generateSyntheticFingerprintImage(width, height);
+    }
+
+    /**
+     * Generates a realistic synthetic fingerprint graphic with concentric oval loops and ridges.
+     */
+    private BufferedImage generateSyntheticFingerprintImage(int width, int height) {
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
         Graphics2D g2d = image.createGraphics();
 
