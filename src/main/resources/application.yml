@@ -29,7 +29,7 @@ hamster:
     # Set to true to enable Mock / Simulated scanner without physical Nitgen hardware or native DLLs
     mock-enabled: false
     # Simulated capture / verification delay in milliseconds for dev mode
-    mock-delay-ms: 500
+    mock-delay-ms: 5000
 
 # OpenAPI / Swagger UI
 springdoc:
