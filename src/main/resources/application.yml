@@ -1,0 +1,50 @@
+server:
+  port: 8079
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: hamster-scanner-api
+
+# Nitgen Hamster Hardware Configuration
+hamster:
+  scanner:
+    # Default capture timeout in milliseconds (e.g. 10000 = 10s)
+    timeout-ms: 10000
+    # Image Quality threshold (0-100, default: 100)
+    image-quality: 100
+    # Window style: 1 = INVISIBLE (background capture), 0 = POPUP (Nitgen UI dialog)
+    window-style: 1
+    # Default image format: png, jpg, or bmp
+    image-format: "png"
+    # Save captured image file to local disk (optional)
+    save-to-disk: false
+    # Output directory for saving images if save-to-disk is enabled
+    output-dir: "C:/temp/fingerprints"
+    # Optional custom directory path for Nitgen DLLs (leave empty to use bundled dll/ directory)
+    dll-path: ""
+    # Device ID to open (255 = AUTO detect, 0 = Device 0)
+    device-id: 255
+    # Set to true to enable Mock / Simulated scanner without physical Nitgen hardware or native DLLs
+    mock-enabled: false
+    # Simulated capture / verification delay in milliseconds for dev mode
+    mock-delay-ms: 500
+
+# OpenAPI / Swagger UI
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+logging:
+  level:
+    root: INFO
+    com.kiosk.hamster: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
