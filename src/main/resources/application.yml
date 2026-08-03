@@ -6,6 +6,8 @@ server:
 spring:
   application:
     name: hamster-scanner-api
+  profiles:
+    default: prod
 
 # Nitgen Hamster Hardware Configuration
 hamster:
