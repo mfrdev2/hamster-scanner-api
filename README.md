@@ -3,6 +3,11 @@
 Spring Boot REST service for **Nitgen Hamster** biometric optical fingerprint scanner devices (Hamster I, Hamster II, Hamster III, Hamster DX, eNBioScan-C1) powered by Nitgen **NBioBSP SDK**.
 
 ---
+DRIVER & SDK REQUIREMENTS:
+- **Windows 10/11 64-bit** with **Nitgen Hamster / eNBioScan-C1 drivers** installed.
+- **SDK LINK:** Lastest Hamster X Driver https://drive.google.com/drive/folders/1Dk_MSTnBWbS8uzPzRaOxc7aVZF0rVknc?usp=drive_link
+- **SDK LINK:** eNBioBSP SDK https://drive.google.com/drive/folders/14sGwuWIyeVapvaYP8Laj4uhx4-V_SNmO?usp=drive_link
+
 
 ## 🚀 Features
 
